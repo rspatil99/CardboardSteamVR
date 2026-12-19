@@ -1,0 +1,39 @@
+name: Build Android APK & Windows SteamVR Driver
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Build Debug & Release APK
+        working-directory: android-app
+        run: |
+          gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CardboardSteamVR-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+
+  build-windows-driver:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch OpenVR headers
+        run: git clone --depth 1 https://github.com/ValveSoftware/openvr.git pc-server/driver/openvr
+      - name: Build driver_cardboardvr.dll
+        run: |
+          cmake -S pc-server/driver -B build-driver -A x64
+          cmake --build build-driver --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: driver_cardboardvr-win64
+          path: build-driver/Release/driver_cardboardvr.dll

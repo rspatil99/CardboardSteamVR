@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Cardboard SteamVR</string>
+    <string name="subtitle">Low-latency SteamVR &amp; Azure Cloud VR Client</string>
+</resources>

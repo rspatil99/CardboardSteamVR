@@ -1,0 +1,9 @@
+{
+  "alwaysActivate": true,
+  "name": "cardboardvr",
+  "directory": "",
+  "resourceOnly": false,
+  "hmd_presence": [
+    "*.*"
+  ]
+}
